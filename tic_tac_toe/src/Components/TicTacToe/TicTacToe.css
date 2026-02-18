@@ -1,0 +1,97 @@
+/* Ensure the wrapper of the game doesn't block the background */
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    pointer-events: none; /* Everything inside passes mouse to background by default */
+}
+
+/* The Title */
+.title {
+    margin-top: 30px;
+    color: white;
+    font-size: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    user-select: none;
+    pointer-events: none; /* Explicitly ignore title for mouse hover */
+}
+
+.title span {
+    color: rgb(0, 255, 255);
+    padding-left: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.title img {
+    width: 45px;
+    height: 45px;
+    pointer-events: none;
+}
+
+/* The Board */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(31, 53, 64, 0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    width: fit-content; /* Ensure the board only takes up necessary space */
+    pointer-events: none; /* Let mouse pass through gaps between boxes */
+}
+
+/* Re-enable mouse for the actual game pieces */
+.boxes {
+    display: flex;
+    height: 100px;
+    width: 100px;
+    background: #1f3540;
+    border: 2px solid #0f1b21;
+    border-radius: 12px;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    pointer-events: auto; /* IMPORTANT: This makes the box clickable again */
+}
+
+.boxes:hover {
+    background: #2a4757;
+    transform: scale(1.02);
+}
+
+.boxes img {
+    width: 70px; 
+    height: 70px;
+    pointer-events: none; /* Let mouse clicks pass through the image to the box */
+}
+
+/* Reset Button */
+.reset {
+    width: 200px;
+    height: 60px;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 30px;
+    background: rgba(31, 53, 64, 0.8);
+    font-size: 22px;
+    color: rgb(90, 192, 240);
+    margin-top: 20px;
+    transition: 0.3s;
+    font-weight: 600;
+    pointer-events: auto; /* IMPORTANT: This makes the button clickable */
+}
+
+.reset:hover {
+    background: rgb(90, 192, 240);
+    color: #000;
+}
